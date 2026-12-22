@@ -30,8 +30,12 @@ DEMO = "/assets/{}/Demo-Recordings/{}-demo-en.mp4"
 
 # name -> (source path, width, fps, max seconds of output, speed-up)
 LOOPS = {
-    # real screen recordings of the live systems (client data masked)
-    "minicrm": (DEMO.format("04-MINICRM", "minicrm"), 640, 10, 12, 2.0),
+    # demos of the live systems (sample data)
+    "warehouse": (DEMO.format("14-4MA-RAKI", "raktarkezelo"), 600, 10, 10, 2.1),
+    "helpdesk": ("/assets/15-HELPDESK/Demo-Recordings/helpdesk-demo.mp4", 640, 10, 12, 1.7),
+    "solar": ("/assets/16-4MA-SOLAR/Demo-Recordings/4ma-solar-demo.mp4", 600, 10, 12, 1.9),
+    "grid-monitoring": ("/assets/17-NETWORK-MONITORING/Demo-Recordings/halozati-monitoring-demo.mp4", 640, 10, 12, 2.0),
+    "minicrm": (DEMO.format("04-MINICRM", "minicrm"), 640, 10, 12, 1.7),
     "marketing-intelligence": (DEMO.format("02-MARKETING-INTELLIGENCE", "marketing-intelligence"), 640, 10, 12, 2.0),
     "autoseo": (DEMO.format("03-AUTOSEO", "autoseo"), 640, 10, 12, 2.0),
     "knowledge-hub": (DEMO.format("09-ZERO-TUDASTAR", "tudastar"), 640, 10, 12, 2.0),
@@ -50,7 +54,7 @@ LOOPS = {
     "iso-office": (ISO.format("office"), 640, 10, 9, 1.0),
     "iso-real-estate": (ISO.format("estate"), 640, 10, 9, 1.0),
 }
-TEASER_SRC = "/assets/07-FINAL-VIDEOS/portfolio-v4-en.mp4"
+TEASER_SRC = "/assets/07-FINAL-VIDEOS/portfolio-v5-en.mp4"
 STILLS = {
     "4ma-dashboard": ("/assets/06-HIGGSFIELD-ASSETS/karakterek/zero-studio-dashboard-mascot-koncepcio.png", 1720),
 }
@@ -99,25 +103,25 @@ def encode_webp(src: Path, dest: Path, width: int, fps: int, max_s: float, speed
 
 
 def make_teaser(src: Path, dest: Path) -> None:
-    """Three short real moments from the 3-minute portfolio video, with a play badge."""
+    """Three short real moments from the 4-minute portfolio video, with a play badge."""
     total = duration(src) or 180
     seg = 4.0
     starts = [total * p for p in (0.18, 0.48, 0.78)]
-    parts = "".join(
-        f"[0:v]trim=start={s:.2f}:duration={seg},setpts=PTS-STARTPTS[s{i}];" for i, s in enumerate(starts)
-    )
+    # seek per clip instead of trimming one input three times: far less memory
+    inputs = [a for t in starts for a in ("-ss", f"{t:.2f}", "-t", str(seg), "-i", str(src))]
+    parts = "".join(f"[{i}:v]fps=10,scale=860:-2:flags=lanczos,setsar=1[s{i}];" for i in range(len(starts)))
     badge = (
-        "drawbox=x=24:y=ih-78:w=372:h=54:color=0xff4655@0.92:t=fill,"
-        f"drawtext=fontfile={FONT}:text='▶  WATCH  ·  MY WORK IN 3 MIN':x=44:y=h-60:fontsize=19:fontcolor=0xece8e1"
+        "drawbox=x=24:y=ih-78:w=372:h=54:color=0x2fd67b@0.95:t=fill,"
+        f"drawtext=fontfile={FONT}:text='▶  WATCH  ·  MY WORK IN 4 MIN':x=44:y=h-60:fontsize=19:fontcolor=0x0f1923"
     )
     graph = (
         parts
         + "".join(f"[s{i}]" for i in range(len(starts)))
-        + f"concat=n={len(starts)}:v=1:a=0,fps=10,scale=860:-2:flags=lanczos,{badge}[out]"
+        + f"concat=n={len(starts)}:v=1:a=0,{badge}[out]"
     )
     for quality in (60, 48, 38):
         run([
-            "ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(src),
+            "ffmpeg", "-hide_banner", "-loglevel", "error", "-y", *inputs,
             "-filter_complex", graph, "-map", "[out]", "-an",
             "-c:v", "libwebp_anim", "-lossless", "0", "-quality", str(quality),
             "-compression_level", "6", "-loop", "0", str(dest),

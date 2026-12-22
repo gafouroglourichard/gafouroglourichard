@@ -14,14 +14,16 @@ permissions:
   contents: write
 
 concurrency:
-  group: profile-art
-  cancel-in-progress: true
+  group: profile-writes
+  cancel-in-progress: false
 
 jobs:
   heatmap:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"

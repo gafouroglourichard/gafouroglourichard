@@ -22,14 +22,14 @@ ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 ASSETS.mkdir(exist_ok=True)
 
-# Valorant-inspired palette
+# Dark navy panels with a green accent
 NAVY = "#0f1923"
 PANEL = "#16222e"
 LINE = "#2a3a4a"
-RED = "#ff4655"
+GREEN = "#2fd67b"
 CREAM = "#ece8e1"
 MUTED = "#8b97a5"
-TEAL = "#17e8b0"
+TEAL = "#9af5d0"
 AMBER = "#ffb547"
 
 MONO = "'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace"
@@ -54,6 +54,7 @@ NAME = "RICHARD GAFOUROGLOU"
 ROLES = [
     "AI Engineer",
     "Forward Deployed Engineer",
+    "AI Implementation Specialist",
     "Full-Stack AI Developer",
     "building 4MA \u2014 a 14-agent business OS",
 ]
@@ -69,7 +70,7 @@ def spin_cube(cx: float, cy: float, half: float = 30.0, frames: int = 72, secs: 
     light = (-0.45, -0.7, 0.55)
     ln = math.sqrt(sum(c * c for c in light))
     light = tuple(c / ln for c in light)
-    base_dark, base_lit = (58, 15, 24), (255, 82, 99)
+    base_dark, base_lit = (10, 52, 32), (70, 235, 145)
 
     verts = [(x, y, z) for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)]
     faces = [  # vertex indices (ccw seen from outside) + outward normal
@@ -137,7 +138,7 @@ def spin_cube(cx: float, cy: float, half: float = 30.0, frames: int = 72, secs: 
     )
     return (
         f'<g>'
-        f'<circle cx="{cx}" cy="{cy}" r="64" fill="{RED}" opacity=".07"/>'
+        f'<circle cx="{cx}" cy="{cy}" r="64" fill="{GREEN}" opacity=".07"/>'
         f'<ellipse cx="{cx}" cy="{cy + half * 1.75:.0f}" rx="30" ry="6" fill="#000" opacity=".35">{shadow_anim}</ellipse>'
         f'<g>{bob}{"".join(parts)}</g>'
         f'</g>'
@@ -221,16 +222,16 @@ def make_header() -> None:
   <title>Richard — AI Engineer</title>
   <defs>
     <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#ffffff" stroke-opacity=".035"/></pattern>
-    <linearGradient id="fadeR" x1="0" x2="1"><stop offset="0" stop-color="{NAVY}" stop-opacity="0"/><stop offset="1" stop-color="{RED}" stop-opacity=".10"/></linearGradient>
-    <linearGradient id="scanG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{RED}" stop-opacity="0"/><stop offset="1" stop-color="{RED}" stop-opacity=".07"/></linearGradient>
+    <linearGradient id="fadeR" x1="0" x2="1"><stop offset="0" stop-color="{NAVY}" stop-opacity="0"/><stop offset="1" stop-color="{GREEN}" stop-opacity=".10"/></linearGradient>
+    <linearGradient id="scanG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{GREEN}" stop-opacity="0"/><stop offset="1" stop-color="{GREEN}" stop-opacity=".07"/></linearGradient>
     <clipPath id="card"><rect width="{W}" height="{H}" rx="10"/></clipPath>
     {''.join(clips)}
   </defs>
   <style>
     .name{{font:800 44px {SANS};letter-spacing:3px;fill:{CREAM}}}
-    .tag{{font:600 12px {MONO};letter-spacing:3px;fill:{RED}}}
+    .tag{{font:600 12px {MONO};letter-spacing:3px;fill:{GREEN}}}
     .role{{font:500 {fs}px {MONO};fill:{CREAM}}}
-    .pfx{{font:700 {fs}px {MONO};fill:{RED}}}
+    .pfx{{font:700 {fs}px {MONO};fill:{GREEN}}}
     .meta{{font:500 12px {MONO};letter-spacing:1.5px;fill:{MUTED}}}
     .ok{{font:700 11px {MONO};letter-spacing:2px;fill:{TEAL}}}
     {anim_css}
@@ -240,17 +241,17 @@ def make_header() -> None:
     <rect width="{W}" height="{H}" fill="url(#grid)"/>
     <rect x="430" width="430" height="{H}" fill="url(#fadeR)"/>
     <rect class="scan" width="{W}" height="40" fill="url(#scanG)"/>
-    <polygon points="0,28 12,16 12,{H - 16} 0,{H - 28}" fill="{RED}"/>
-    <rect x="0" y="{H - 3}" width="{W}" height="3" fill="{RED}" opacity=".85"/>
+    <polygon points="0,28 12,16 12,{H - 16} 0,{H - 28}" fill="{GREEN}"/>
+    <rect x="0" y="{H - 3}" width="{W}" height="3" fill="{GREEN}" opacity=".85"/>
 
     <text x="40" y="54" class="tag in d1">▸ PROFILE // GAFOUROGLOURICHARD</text>
-    <text x="40" y="110" class="name glitch" fill="{RED}" style="fill:{RED}">{NAME}</text>
+    <text x="40" y="110" class="name glitch" fill="{GREEN}" style="fill:{GREEN}">{NAME}</text>
     <text x="40" y="110" class="name in d2">{NAME}</text>
-    <rect x="40" y="124" width="64" height="3" fill="{RED}" class="in d3"/>
+    <rect x="40" y="124" width="64" height="3" fill="{GREEN}" class="in d3"/>
 
     <text x="40" y="163" class="pfx">&gt;</text>
     {''.join(texts)}
-    <rect y="146" width="11" height="22" fill="{RED}" x="{fmt(x0)}">{cursor_anim}</rect>
+    <rect y="146" width="11" height="22" fill="{GREEN}" x="{fmt(x0)}">{cursor_anim}</rect>
 
     <g class="in d4">
       <circle cx="46" cy="201" r="4.5" fill="{TEAL}" class="pulse"/>
@@ -271,11 +272,12 @@ def make_header() -> None:
 INFO = [
     ("", "richard@github"),
     ("", "--------------"),
-    ("Role", "AI Engineer @ ZERO GROUP · Full-Stack · FDE"),
+    ("Role", "Lead AI Implementation @ ZERO GROUP · FDE"),
     ("Motto", "AI prepares. Humans decide."),
     ("Now", "4MA OS — 14 agents live in production"),
+    ("Shipped", "Warehouse · Helpdesk · Solar · Grid monitoring"),
     ("Prev", "ManagAI — business-management SaaS, sold 2025"),
-    ("Prev", "gbutor.hu — own online store, 2019–2021"),
+    ("Prev", "G-Furniture — own online store, 2019–2021"),
     ("Stack", "Python · TypeScript · Go · Next.js · Supabase"),
     ("Infra", "Docker · Kubernetes · Vercel · AWS/Azure/GCP"),
     ("LLMs", "Claude · DeepSeek · OpenRouter · Ollama/Qwen"),
@@ -324,7 +326,7 @@ def ascii_monogram(cols: int = 34, rows: int = 18) -> list[str]:
 
 
 def make_whoami() -> None:
-    W, H = 860, 400
+    W, H = 860, 420
     fs, lh = 13, 19
     cw = fs * 0.6
     art = ascii_monogram()
@@ -363,7 +365,7 @@ def make_whoami() -> None:
 
     sw_y = 80 + len(INFO) * lh + 6
     swatches = []
-    for j, c in enumerate([NAVY, LINE, MUTED, CREAM, RED, "#bd3944", TEAL, AMBER]):
+    for j, c in enumerate([NAVY, LINE, MUTED, CREAM, GREEN, "#1c8f52", TEAL, AMBER]):
         style = "" if STATIC else f' style="animation-delay:{0.6 + len(INFO) * 0.12 + j * 0.05:.2f}s"'
         swatches.append(f'<rect class="ln" x="{info_x + j * 26}" y="{sw_y}" width="22" height="12" fill="{c}" stroke="{LINE}"{style}/>')
 
@@ -379,18 +381,18 @@ def make_whoami() -> None:
   <title>whoami</title>
   <defs>{''.join(r.split('<text')[0] for r in rows)}</defs>
   <style>
-    .art{{font:700 {fs}px {MONO};fill:{RED};white-space:pre}}
+    .art{{font:700 {fs}px {MONO};fill:{GREEN};white-space:pre}}
     .ln{{font:500 {fs}px {MONO};white-space:pre}}
-    .k{{fill:{RED};font-weight:700}}
+    .k{{fill:{GREEN};font-weight:700}}
     .v{{fill:{CREAM}}}
-    .hl{{fill:{RED};font-weight:700}}
+    .hl{{fill:{GREEN};font-weight:700}}
     .ttl{{font:600 12px {MONO};fill:{MUTED};letter-spacing:1px}}
     .pr{{font:600 {fs}px {MONO};fill:{TEAL}}}
     {anim_css}
   </style>
   <rect width="{W}" height="{H}" rx="10" fill="{NAVY}" stroke="{LINE}"/>
   <path d="M0 10a10 10 0 0 1 10-10h{W - 20}a10 10 0 0 1 10 10v24H0z" fill="{PANEL}"/>
-  <rect x="16" y="12" width="10" height="10" fill="{RED}"/>
+  <rect x="16" y="12" width="10" height="10" fill="{GREEN}"/>
   <rect x="32" y="12" width="10" height="10" fill="{AMBER}"/>
   <rect x="48" y="12" width="10" height="10" fill="{TEAL}"/>
   <text x="{W / 2}" y="22" text-anchor="middle" class="ttl">richard@4ma: ~ — whoami</text>
@@ -400,7 +402,7 @@ def make_whoami() -> None:
   {''.join(lines)}
   {''.join(swatches)}
   <text x="{art_x}" y="{prompt_y}" class="pr">richard@github ~ $ <tspan fill="{CREAM}">./ship --next</tspan></text>
-  <rect x="{art_x + len('richard@github ~ $ ./ship --next') * cw + 4}" y="{prompt_y - 12}" width="8" height="15" fill="{RED}" class="blink"/>
+  <rect x="{art_x + len('richard@github ~ $ ./ship --next') * cw + 4}" y="{prompt_y - 12}" width="8" height="15" fill="{GREEN}" class="blink"/>
 </svg>
 """
     write("whoami.svg", svg)
@@ -434,13 +436,13 @@ def make_orchestrator() -> None:
         defs.append(f'<path id="{pid}" d="{d}"/>')
         flow = "" if STATIC else f'<animate attributeName="stroke-dashoffset" from="0" to="-24" dur="{1.1 + (i % 3) * 0.25:.2f}s" repeatCount="indefinite"/>'
         cables.append(f'<path d="{d}" fill="none" stroke="{LINE}" stroke-width="2"/>')
-        cables.append(f'<path d="{d}" fill="none" stroke="{RED}" stroke-opacity=".55" stroke-width="1.6" stroke-dasharray="4 8">{flow}</path>')
+        cables.append(f'<path d="{d}" fill="none" stroke="{GREEN}" stroke-opacity=".55" stroke-width="1.6" stroke-dasharray="4 8">{flow}</path>')
 
         offset = i * cycle / len(AGENTS)
         if not STATIC:
-            # task out (red) then result back (teal)
+            # task out (green) then result back (mint)
             packets.append(
-                f'<circle r="4" fill="{RED}" opacity="0"><animateMotion dur="{cycle}s" begin="{fmt(offset)}s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.22;1" calcMode="linear"><mpath href="#{pid}"/></animateMotion>'
+                f'<circle r="4" fill="{GREEN}" opacity="0"><animateMotion dur="{cycle}s" begin="{fmt(offset)}s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.22;1" calcMode="linear"><mpath href="#{pid}"/></animateMotion>'
                 f'<animate attributeName="opacity" dur="{cycle}s" begin="{fmt(offset)}s" repeatCount="indefinite" keyTimes="0;0.02;0.2;0.23;1" values="0;1;1;0;0"/></circle>'
             )
             packets.append(
@@ -463,7 +465,7 @@ def make_orchestrator() -> None:
         lbl_y = ay + 34 if ay >= cy - 5 else ay - 24
         nodes.append(
             f'<g><circle cx="{fmt(ax)}" cy="{fmt(ay)}" r="16" fill="none" stroke="{AMBER}" stroke-opacity="0" stroke-width="2">{glow_anim}</circle>'
-            f'<rect x="{fmt(ax - 13)}" y="{fmt(ay - 13)}" width="26" height="26" transform="rotate(45 {fmt(ax)} {fmt(ay)})" fill="{PANEL}" stroke="{RED}" stroke-width="2"/>'
+            f'<rect x="{fmt(ax - 13)}" y="{fmt(ay - 13)}" width="26" height="26" transform="rotate(45 {fmt(ax)} {fmt(ay)})" fill="{PANEL}" stroke="{GREEN}" stroke-width="2"/>'
             f'<circle cx="{fmt(ax)}" cy="{fmt(ay)}" r="4.5" fill="{MUTED}">{status_anim}</circle>'
             f'<text x="{fmt(ax)}" y="{fmt(lbl_y)}" text-anchor="middle" class="agent">{escape(name)}</text></g>'
         )
@@ -474,19 +476,19 @@ def make_orchestrator() -> None:
     tr_x0 = (W - seg_w * (len(STEPS) - 1)) / 2
     tracker = [f'<line x1="{fmt(tr_x0)}" y1="{tr_y}" x2="{fmt(tr_x0 + seg_w * (len(STEPS) - 1))}" y2="{tr_y}" stroke="{LINE}" stroke-width="3"/>']
     prog_anim = "" if STATIC else f'<animate attributeName="x2" dur="{cycle}s" repeatCount="indefinite" values="{fmt(tr_x0)};{fmt(tr_x0 + seg_w * (len(STEPS) - 1))};{fmt(tr_x0 + seg_w * (len(STEPS) - 1))}" keyTimes="0;0.85;1"/>'
-    tracker.append(f'<line x1="{fmt(tr_x0)}" y1="{tr_y}" x2="{fmt(tr_x0 if not STATIC else tr_x0 + seg_w * 2)}" y2="{tr_y}" stroke="{RED}" stroke-width="3">{prog_anim}</line>')
+    tracker.append(f'<line x1="{fmt(tr_x0)}" y1="{tr_y}" x2="{fmt(tr_x0 if not STATIC else tr_x0 + seg_w * 2)}" y2="{tr_y}" stroke="{GREEN}" stroke-width="3">{prog_anim}</line>')
     for k, step in enumerate(STEPS):
         sx = tr_x0 + k * seg_w
         reach = 0.85 * k / (len(STEPS) - 1)
         fill_anim = (
             ""
             if STATIC
-            else f'<animate attributeName="fill" dur="{cycle}s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;{fmt(max(reach, 0.0001)) if k else 0}" values="{PANEL};{TEAL if k == len(STEPS) - 1 else RED}"/>'
+            else f'<animate attributeName="fill" dur="{cycle}s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;{fmt(max(reach, 0.0001)) if k else 0}" values="{PANEL};{TEAL if k == len(STEPS) - 1 else GREEN}"/>'
         )
         if k == 0 and not STATIC:
-            fill_anim = f'<animate attributeName="fill" dur="{cycle}s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.98" values="{RED};{PANEL}"/>'
+            fill_anim = f'<animate attributeName="fill" dur="{cycle}s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.98" values="{GREEN};{PANEL}"/>'
         tracker.append(
-            f'<rect x="{fmt(sx - 6)}" y="{tr_y - 6}" width="12" height="12" transform="rotate(45 {fmt(sx)} {tr_y})" fill="{PANEL}" stroke="{RED}" stroke-width="2">{fill_anim}</rect>'
+            f'<rect x="{fmt(sx - 6)}" y="{tr_y - 6}" width="12" height="12" transform="rotate(45 {fmt(sx)} {tr_y})" fill="{PANEL}" stroke="{GREEN}" stroke-width="2">{fill_anim}</rect>'
             f'<text x="{fmt(sx)}" y="{tr_y + 26}" text-anchor="middle" class="step">{step}</text>'
         )
 
@@ -504,7 +506,7 @@ def make_orchestrator() -> None:
   <title>4MA orchestrator</title>
   <defs>
     <pattern id="g2" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#ffffff" stroke-opacity=".03"/></pattern>
-    <radialGradient id="halo"><stop offset="0" stop-color="{RED}" stop-opacity=".35"/><stop offset="1" stop-color="{RED}" stop-opacity="0"/></radialGradient>
+    <radialGradient id="halo"><stop offset="0" stop-color="{GREEN}" stop-opacity=".35"/><stop offset="1" stop-color="{GREEN}" stop-opacity="0"/></radialGradient>
     {''.join(defs)}
   </defs>
   <style>
@@ -513,23 +515,23 @@ def make_orchestrator() -> None:
     .hdr{{font:700 12px {MONO};letter-spacing:3px;fill:{CREAM}}}
     .sub{{font:500 11px {MONO};letter-spacing:1px;fill:{MUTED}}}
     .corelbl{{font:800 15px {SANS};letter-spacing:2px;fill:{CREAM}}}
-    .coresub{{font:600 9px {MONO};letter-spacing:2px;fill:{RED}}}
+    .coresub{{font:600 9px {MONO};letter-spacing:2px;fill:{GREEN}}}
     {anim_css}
   </style>
   <rect width="{W}" height="{H}" rx="10" fill="{NAVY}" stroke="{LINE}"/>
   <rect width="{W}" height="{H}" rx="10" fill="url(#g2)"/>
   <text x="24" y="32" class="hdr">4MA // ORCHESTRATOR CORE</text>
-  <text x="24" y="50" class="sub">tasks out <tspan fill="{RED}">●</tspan>  results back <tspan fill="{TEAL}">●</tspan>  running <tspan fill="{AMBER}">●</tspan></text>
-  <circle cx="{W - 70}" cy="28" r="5" fill="{RED}" class="live"/>
-  <text x="{W - 58}" y="32" class="hdr" style="fill:{RED}">LIVE</text>
+  <text x="24" y="50" class="sub">tasks out <tspan fill="{GREEN}">●</tspan>  results back <tspan fill="{TEAL}">●</tspan>  running <tspan fill="{AMBER}">●</tspan></text>
+  <circle cx="{W - 70}" cy="28" r="5" fill="{GREEN}" class="live"/>
+  <text x="{W - 58}" y="32" class="hdr" style="fill:{GREEN}">LIVE</text>
 
   <circle cx="{cx}" cy="{cy}" r="90" fill="url(#halo)"/>
   {''.join(cables)}
   {''.join(packets)}
-  <g class="core"><rect x="{cx - 44}" y="{cy - 44}" width="88" height="88" transform="rotate(45 {cx} {cy})" fill="none" stroke="{RED}" stroke-width="1.5" stroke-dasharray="8 7"/></g>
+  <g class="core"><rect x="{cx - 44}" y="{cy - 44}" width="88" height="88" transform="rotate(45 {cx} {cy})" fill="none" stroke="{GREEN}" stroke-width="1.5" stroke-dasharray="8 7"/></g>
   <g class="core2"><circle cx="{cx}" cy="{cy}" r="50" fill="none" stroke="{CREAM}" stroke-opacity=".35" stroke-dasharray="2 6"/></g>
   <g class="beat">
-    <rect x="{cx - 32}" y="{cy - 32}" width="64" height="64" transform="rotate(45 {cx} {cy})" fill="{PANEL}" stroke="{RED}" stroke-width="2.5"/>
+    <rect x="{cx - 32}" y="{cy - 32}" width="64" height="64" transform="rotate(45 {cx} {cy})" fill="{PANEL}" stroke="{GREEN}" stroke-width="2.5"/>
     <text x="{cx}" y="{cy + 3}" text-anchor="middle" class="corelbl">4MA</text>
     <text x="{cx}" y="{cy + 17}" text-anchor="middle" class="coresub">CORE</text>
   </g>
@@ -586,7 +588,7 @@ def make_tile(fname: str, value: int, suffix: str, label: str, sub: str, delay: 
   </defs>
   <style>
     .num{{font:800 54px {SANS};fill:{CREAM};letter-spacing:1px}}
-    .suf{{fill:{RED}}}
+    .suf{{fill:{GREEN}}}
     .lbl{{font:700 11px {MONO};letter-spacing:1.8px;fill:{CREAM}}}
     .sub{{font:500 11px {MONO};fill:{MUTED}}}
     {anim_css}
@@ -594,9 +596,9 @@ def make_tile(fname: str, value: int, suffix: str, label: str, sub: str, delay: 
   <g class="card">
     <g clip-path="url(#cc)">
       <rect width="{W}" height="{H}" fill="{NAVY}"/>
-      <polygon points="{W - 46},0 {W},0 {W},46" fill="{RED}"/>
+      <polygon points="{W - 46},0 {W},0 {W},46" fill="{GREEN}"/>
       <rect class="shine" x="0" y="0" width="120" height="{H}" fill="url(#sh)" transform="skewX(-18)"/>
-      <rect x="0" y="{H - 3}" width="{W}" height="3" fill="{RED}" opacity=".8"/>
+      <rect x="0" y="{H - 3}" width="{W}" height="3" fill="{GREEN}" opacity=".8"/>
     </g>
     <rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="10" fill="none" stroke="{LINE}"/>
     <circle class="ring" cx="263" cy="15" r="7" fill="none" stroke="{CREAM}" stroke-width="1.5" opacity="0"/>
@@ -639,11 +641,11 @@ def make_button(fname: str, text: str, i: int) -> None:
   <g class="b">
     <g clip-path="url(#c)">
       <rect width="{W}" height="{H}" fill="{NAVY}"/>
-      <rect width="5" height="{H}" fill="{RED}"/>
+      <rect width="5" height="{H}" fill="{GREEN}"/>
       <rect class="sw" width="60" height="{H}" fill="url(#g)" transform="skewX(-20)"/>
     </g>
-    <polygon points="10,.75 {W - .75},.75 {W - .75},{H - 10} {W - 10},{H - .75} .75,{H - .75} .75,10" fill="none" stroke="{RED}" stroke-width="1.5"/>
-    <text x="{W / 2 + 2}" y="27" text-anchor="middle" class="t">{escape(text)} <tspan fill="{RED}">↗</tspan></text>
+    <polygon points="10,.75 {W - .75},.75 {W - .75},{H - 10} {W - 10},{H - .75} .75,{H - .75} .75,10" fill="none" stroke="{GREEN}" stroke-width="1.5"/>
+    <text x="{W / 2 + 2}" y="27" text-anchor="middle" class="t">{escape(text)} <tspan fill="{GREEN}">↗</tspan></text>
   </g>
 </svg>
 """

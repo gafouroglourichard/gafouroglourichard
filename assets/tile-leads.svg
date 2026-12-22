@@ -6,7 +6,7 @@
   </defs>
   <style>
     .num{font:800 54px 'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif;fill:#ece8e1;letter-spacing:1px}
-    .suf{fill:#ff4655}
+    .suf{fill:#2fd67b}
     .lbl{font:700 11px 'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;letter-spacing:1.8px;fill:#ece8e1}
     .sub{font:500 11px 'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;fill:#8b97a5}
     
@@ -23,9 +23,9 @@
   <g class="card">
     <g clip-path="url(#cc)">
       <rect width="280" height="150" fill="#0f1923"/>
-      <polygon points="234,0 280,0 280,46" fill="#ff4655"/>
+      <polygon points="234,0 280,0 280,46" fill="#2fd67b"/>
       <rect class="shine" x="0" y="0" width="120" height="150" fill="url(#sh)" transform="skewX(-18)"/>
-      <rect x="0" y="147" width="280" height="3" fill="#ff4655" opacity=".8"/>
+      <rect x="0" y="147" width="280" height="3" fill="#2fd67b" opacity=".8"/>
     </g>
     <rect x=".5" y=".5" width="279" height="149" rx="10" fill="none" stroke="#2a3a4a"/>
     <circle class="ring" cx="263" cy="15" r="7" fill="none" stroke="#ece8e1" stroke-width="1.5" opacity="0"/>
