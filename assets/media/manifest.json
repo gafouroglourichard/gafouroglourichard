@@ -11,6 +11,69 @@
    "frames": 1
   },
   {
+   "file": "portfolio-teaser.webp",
+   "kb": 398,
+   "size": [
+    860,
+    484
+   ],
+   "frames": 110
+  },
+  {
+   "file": "warehouse.webp",
+   "kb": 1987,
+   "size": [
+    600,
+    338
+   ],
+   "frames": 100
+  },
+  {
+   "file": "helpdesk.webp",
+   "kb": 464,
+   "size": [
+    640,
+    360
+   ],
+   "frames": 120
+  },
+  {
+   "file": "solar.webp",
+   "kb": 991,
+   "size": [
+    600,
+    338
+   ],
+   "frames": 120
+  },
+  {
+   "file": "grid-monitoring.webp",
+   "kb": 635,
+   "size": [
+    640,
+    360
+   ],
+   "frames": 120
+  },
+  {
+   "file": "minicrm.webp",
+   "kb": 201,
+   "size": [
+    640,
+    360
+   ],
+   "frames": 94
+  },
+  {
+   "file": "marketing-intelligence.webp",
+   "kb": 81,
+   "size": [
+    640,
+    360
+   ],
+   "frames": 48
+  },
+  {
    "file": "autoseo.webp",
    "kb": 250,
    "size": [
@@ -18,6 +81,33 @@
     360
    ],
    "frames": 120
+  },
+  {
+   "file": "knowledge-hub.webp",
+   "kb": 211,
+   "size": [
+    640,
+    360
+   ],
+   "frames": 100
+  },
+  {
+   "file": "ticketing.webp",
+   "kb": 242,
+   "size": [
+    640,
+    360
+   ],
+   "frames": 115
+  },
+  {
+   "file": "managai.webp",
+   "kb": 176,
+   "size": [
+    640,
+    360
+   ],
+   "frames": 99
   },
   {
    "file": "graffler.webp",
@@ -29,22 +119,31 @@
    "frames": 97
   },
   {
-   "file": "grid-monitoring.webp",
-   "kb": 1548,
+   "file": "iso-warehouse.webp",
+   "kb": 131,
    "size": [
-    720,
-    406
+    640,
+    360
    ],
-   "frames": 144
+   "frames": 60
   },
   {
-   "file": "helpdesk.webp",
-   "kb": 1164,
+   "file": "iso-fleet.webp",
+   "kb": 147,
    "size": [
-    720,
-    406
+    640,
+    360
    ],
-   "frames": 123
+   "frames": 60
+  },
+  {
+   "file": "iso-day-counter.webp",
+   "kb": 111,
+   "size": [
+    640,
+    360
+   ],
+   "frames": 60
   },
   {
    "file": "iso-cashflow.webp",
@@ -65,17 +164,8 @@
    "frames": 60
   },
   {
-   "file": "iso-day-counter.webp",
-   "kb": 111,
-   "size": [
-    640,
-    360
-   ],
-   "frames": 60
-  },
-  {
-   "file": "iso-fleet.webp",
-   "kb": 147,
+   "file": "iso-production-line.webp",
+   "kb": 70,
    "size": [
     640,
     360
@@ -92,15 +182,6 @@
    "frames": 60
   },
   {
-   "file": "iso-office.webp",
-   "kb": 33,
-   "size": [
-    640,
-    360
-   ],
-   "frames": 36
-  },
-  {
    "file": "iso-pharma.webp",
    "kb": 108,
    "size": [
@@ -110,13 +191,13 @@
    "frames": 60
   },
   {
-   "file": "iso-production-line.webp",
-   "kb": 70,
+   "file": "iso-office.webp",
+   "kb": 33,
    "size": [
     640,
     360
    ],
-   "frames": 60
+   "frames": 36
   },
   {
    "file": "iso-real-estate.webp",
@@ -126,88 +207,7 @@
     360
    ],
    "frames": 59
-  },
-  {
-   "file": "iso-warehouse.webp",
-   "kb": 131,
-   "size": [
-    640,
-    360
-   ],
-   "frames": 60
-  },
-  {
-   "file": "knowledge-hub.webp",
-   "kb": 211,
-   "size": [
-    640,
-    360
-   ],
-   "frames": 100
-  },
-  {
-   "file": "managai.webp",
-   "kb": 176,
-   "size": [
-    640,
-    360
-   ],
-   "frames": 99
-  },
-  {
-   "file": "marketing-intelligence.webp",
-   "kb": 81,
-   "size": [
-    640,
-    360
-   ],
-   "frames": 48
-  },
-  {
-   "file": "minicrm.webp",
-   "kb": 1184,
-   "size": [
-    720,
-    406
-   ],
-   "frames": 134
-  },
-  {
-   "file": "portfolio-teaser.webp",
-   "kb": 398,
-   "size": [
-    860,
-    484
-   ],
-   "frames": 110
-  },
-  {
-   "file": "solar.webp",
-   "kb": 1103,
-   "size": [
-    600,
-    338
-   ],
-   "frames": 100
-  },
-  {
-   "file": "ticketing.webp",
-   "kb": 242,
-   "size": [
-    640,
-    360
-   ],
-   "frames": 115
-  },
-  {
-   "file": "warehouse.webp",
-   "kb": 2018,
-   "size": [
-    600,
-    338
-   ],
-   "frames": 100
   }
  ],
- "total_kb": 9768
+ "total_kb": 7029
 }
